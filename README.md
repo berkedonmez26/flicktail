@@ -93,7 +93,7 @@ No phone? The same app runs on the web at [house-money-server.vercel.app](https:
 
 ## Demo
 
-**3-minute demo video:** _link added at submission._ Script: [docs/video-script.md](docs/video-script.md).
+**3-minute demo video:** _link added at submission._
 
 ## How CoinGecko API is used
 
