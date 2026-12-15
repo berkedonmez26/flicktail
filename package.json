@@ -13,10 +13,13 @@
     "lint": "expo lint --fix",
     "lint:check": "expo lint",
     "start": "expo start",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "test": "node --experimental-strip-types --no-warnings --test \"lib/__tests__/*.test.ts\"",
+    "web:build": "expo export --platform web --output-dir dist && node scripts/copy-web.mjs",
+    "server": "node server/dev.mjs"
   },
   "displayName": "Expo Web3.js Minimal example",
-  "description": "A minimal template for building a Solana mobile app with Expo and React Native.",
+  "description": "Flicktail: savings in Jupiter Lend; only the interest plays weekly scratch cards of CoinGecko-checked Solana tokens and Polymarket predictions.",
   "usecase": "Mobile",
   "keywords": [
     "expo",
@@ -27,7 +30,10 @@
   "main": "./index.js",
   "version": "1.0.0",
   "dependencies": {
+    "@expo-google-fonts/dm-sans": "^0.4.2",
+    "@expo-google-fonts/fraunces": "^0.4.3",
     "@expo/metro-runtime": "~58.0.15",
+    "@expo/vector-icons": "^15.0.2",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-clipboard/clipboard": "^1.16.3",
     "@rn-primitives/dropdown-menu": "^1.5.2",
@@ -70,5 +76,8 @@
     "prettier": "^3.9.6",
     "typescript": "~6.0.3"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "@babel/core": "7.29.19"
+  }
 }

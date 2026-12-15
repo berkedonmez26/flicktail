@@ -1,0 +1,12 @@
+{
+  "name": "house-money-server",
+  "private": true,
+  "type": "module",
+  "description": "Price server for Flicktail: keeps the CoinGecko API key off the phone.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node dev.mjs"
+  }
+}

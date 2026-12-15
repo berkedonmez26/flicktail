@@ -13,6 +13,8 @@ expo-env.d.ts
 .kotlin/
 *.orig.*
 *.jks
+*.keystore
+keystore.properties
 *.p8
 *.p12
 *.key
@@ -41,3 +43,9 @@ app-example
 # generated native folders
 /ios
 /android
+
+# secrets and local deploy state
+.env
+.env.*
+!.env.example
+.vercel/

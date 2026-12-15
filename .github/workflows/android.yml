@@ -1,0 +1,83 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'server/**'
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+    inputs:
+      abis:
+        description: 'CPU types to build for'
+        default: 'arm64-v8a,x86_64'
+      tag:
+        description: 'Release tag to publish to'
+        default: 'latest-build'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      EXPO_PUBLIC_SERVER_URL: ${{ vars.SERVER_URL }}
+      ABIS: ${{ inputs.abis || 'arm64-v8a' }}
+      TAG: ${{ inputs.tag || 'latest-build' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install packages
+        run: npm ci --no-audit --no-fund
+
+      - name: Generate the Android project
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build the release APK
+        working-directory: android
+        run: |
+          # The generated file ends without a line break; start on a new line so the last property stays intact.
+          printf '\norg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8\n' >> gradle.properties
+          tail -n 4 gradle.properties
+          ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures="$ABIS"
+
+      - name: Name the APK
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/release/app-release.apk dist/house-money.apk
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: house-money-apk
+          path: dist/house-money.apk
+
+      - name: Publish the APK as a GitHub release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Flicktail ($TAG)" --notes "Android build." $([ "$TAG" = "latest-build" ] && echo --prerelease)
+          fi
+          gh release upload "$TAG" dist/house-money.apk --clobber
+          gh release edit "$TAG" --notes "Android APK built from ${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d %H:%M UTC') for $ABIS. Server: ${EXPO_PUBLIC_SERVER_URL:-not set}."
