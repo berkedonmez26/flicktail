@@ -4,7 +4,7 @@
 
 <h3>Play the long tail of Solana with house money, never your savings.</h3>
 
-[![Download APK](https://img.shields.io/badge/Download-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/berkedonmez26/house-money/releases/download/latest-build/house-money.apk)
+[![Download APK](https://img.shields.io/badge/Download-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/berkedonmez26/flicktail/releases/download/latest-build/house-money.apk)
 [![Web app](https://img.shields.io/badge/Open-web%20app-FFBF21?style=for-the-badge&logo=googlechrome&logoColor=4C3303)](https://house-money-server.vercel.app)
 [![Demo video](https://img.shields.io/badge/Watch-3--min%20demo-B53739?style=for-the-badge&logo=youtube&logoColor=white)](#demo)
 
@@ -80,7 +80,7 @@ Works with an **empty wallet**: Phantom, Solflare or Seed Vault on Seeker. Conne
 
 | # | Do | You should see |
 | --- | --- | --- |
-| 1 | Install the [APK](https://github.com/berkedonmez26/house-money/releases/download/latest-build/house-money.apk) and open Flicktail | The welcome screen with **Connect wallet** |
+| 1 | Install the [APK](https://github.com/berkedonmez26/flicktail/releases/download/latest-build/house-money.apk) and open Flicktail | The welcome screen with **Connect wallet** |
 | 2 | **Connect wallet**, approve in the wallet (Mobile Wallet Adapter) | Your address and house money in the header |
 | 3 | **Card** tab | "N trending Solana tokens checked. M passed all eight checks." |
 | 4 | **Sign to reveal my card**, approve the message (free, moves nothing) | Three gold tiles; rub them to reveal this week's tokens |
@@ -150,8 +150,8 @@ Entry for the **Seeker Mobile Apps** track. Everything here was built during the
 Requirements: Node.js 22 and npm. For a local Android build: JDK 17 and the Android SDK, or let GitHub Actions build it.
 
 ```bash
-git clone https://github.com/berkedonmez26/house-money
-cd house-money
+git clone https://github.com/berkedonmez26/flicktail
+cd flicktail
 npm install
 cp .env.example .env            # set EXPO_PUBLIC_SERVER_URL to your server
 npm test                        # ledger and card-pick tests
