@@ -6,7 +6,7 @@
 
 [![Download APK](https://img.shields.io/badge/Download-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/berkedonmez26/flicktail/releases/download/latest-build/house-money.apk)
 [![Web app](https://img.shields.io/badge/Open-web%20app-FFBF21?style=for-the-badge&logo=googlechrome&logoColor=4C3303)](https://house-money-server.vercel.app)
-[![Demo video](https://img.shields.io/badge/Watch-3--min%20demo-B53739?style=for-the-badge&logo=youtube&logoColor=white)](#demo)
+[![Demo video](https://img.shields.io/badge/Watch-3--min%20demo-B53739?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/G5NE74dRqug)
 
 [![Data by CoinGecko API](https://img.shields.io/badge/Data%20by-CoinGecko%20API-8DC63F?logo=coingecko&logoColor=white)](https://www.coingecko.com/en/api)
 [![Solana mainnet](https://img.shields.io/badge/Solana-mainnet-9945FF?logo=solana&logoColor=white)](https://solana.com)
@@ -93,7 +93,7 @@ No phone? The same app runs on the web at [house-money-server.vercel.app](https:
 
 ## Demo
 
-**3-minute demo video:** _link added at submission._
+**3-minute demo video:** [watch on YouTube](https://youtu.be/G5NE74dRqug)
 
 ## How CoinGecko API is used
 
